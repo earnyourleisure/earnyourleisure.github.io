@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Erica ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0b0b1a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Canvas for fireworks */
+        #fireworks-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Main romantic card */
+        .birthday-card {
+            position: relative;
+            z-index: 10;
+            background: rgba(20, 10, 30, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 180, 200, 0.5);
+            border-radius: 40px;
+            padding: 3rem 2.5rem;
+            max-width: 700px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 0 60px rgba(255, 80, 120, 0.5), 0 0 120px rgba(255, 120, 200, 0.3);
+            animation: softGlow 3s infinite alternate ease-in-out;
+        }
+
+        @keyframes softGlow {
+            0% { box-shadow: 0 0 40px rgba(255, 80, 120, 0.4), 0 0 80px rgba(255, 120, 200, 0.2); }
+            100% { box-shadow: 0 0 80px rgba(255, 120, 160, 0.8), 0 0 160px rgba(255, 150, 200, 0.5); }
+        }
+
+        .name {
+            font-size: 3.5rem;
+            font-weight: 400;
+            letter-spacing: 4px;
+            color: #ffe6f0;
+            text-shadow: 0 0 20px #ff99bb, 0 0 40px #ff66aa, 0 0 80px #ff3377;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            margin-bottom: 0.5rem;
+            word-break: break-word;
+        }
+
+        .name span {
+            display: inline-block;
+            animation: floatText 4s infinite alternate ease-in-out;
+        }
+
+        @keyframes floatText {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-8px); }
+        }
+
+        .sub-message {
+            font-size: 1.2rem;
+            color: #ffccdd;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            font-family: 'Arial', sans-serif;
+            font-weight: 300;
+        }
+
+        .main-wish {
+            font-size: 2rem;
+            line-height: 1.4;
+            color: #fff0f5;
+            text-shadow: 0 0 15px #ff6699, 0 0 30px #ff3366;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .heart-emoji {
+            font-size: 2.5rem;
+            display: inline-block;
+            animation: pulseHeart 1.5s infinite;
+        }
+
+        @keyframes pulseHeart {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); text-shadow: 0 0 30px #ff0044; }
+            100% { transform: scale(1); }
+        }
+
+        .signature {
+            margin-top: 2rem;
+            font-size: 1.3rem;
+            color: #ffb3c6;
+            letter-spacing: 2px;
+            font-family: 'Arial', sans-serif;
+            border-top: 1px solid rgba(255, 180, 200, 0.4);
+            padding-top: 1.5rem;
+        }
+
+        .signature span {
+            display: inline-block;
+            animation: wink 4s infinite;
+        }
+
+        @keyframes wink {
+            0%, 90%, 100% { transform: rotate(0deg); }
+            95% { transform: rotate(15deg); }
+        }
+
+        /* Floating hearts decoration */
+        .floating-heart {
+            position: fixed;
+            z-index: 2;
+            color: rgba(255, 120, 160, 0.4);
+            font-size: 24px;
+            pointer-events: none;
+            animation: floatUp 12s infinite linear;
+            bottom: -10%;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .birthday-card {
+                padding: 2rem 1.5rem;
+                border-radius: 30px;
+            }
+            .name {
+                font-size: 2.2rem;
+                letter-spacing: 2px;
+            }
+            .main-wish {
+                font-size: 1.5rem;
+            }
+            .sub-message {
+                font-size: 0.9rem;
+            }
+            .signature {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fireworks canvas -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- Floating hearts (decorative) -->
+    <div class="floating-heart" style="left: 10%; animation-duration: 14s; animation-delay: 0s;">❤️</div>
+    <div class="floating-heart" style="left: 25%; animation-duration: 18s; animation-delay: 2s; font-size: 18px;">💖</div>
+    <div class="floating-heart" style="left: 80%; animation-duration: 16s; animation-delay: 4s; font-size: 28px;">❤️</div>
+    <div class="floating-heart" style="left: 50%; animation-duration: 20s; animation-delay: 1s; font-size: 20px;">💕</div>
+    <div class="floating-heart" style="left: 70%; animation-duration: 13s; animation-delay: 3s; font-size: 22px;">💗</div>
+
+    <!-- Main card -->
+    <div class="birthday-card">
+        <div class="name">Erica Luliana Morais De Almeida</div>
+        <div class="sub-message">✨ HAPPY BIRTHDAY FROM ENGLAND ✨</div>
+        <div class="main-wish">
+            HOPE YOU ENJOYED YOUR BREAK<br>
+            CANT WAIT TO HAVE YOU BACK<br>
+            AND SEE YOUR SMILE IN PERSON
+            <span class="heart-emoji">😉💖</span>
+        </div>
+        <div class="signature">
+            With all my love, <span>❤️</span>
+        </div>
+    </div>
+
+    <script>
+        // ========== FIREWORKS ENGINE (romantic colors) ==========
+        (function() {
+            const canvas = document.getElementById('fireworks-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let particles = [];
+            let fireworks = [];
+
+            // Romantic color palette (soft pinks, reds, golds, purples)
+            const romanticColors = [
+                '#ff4d6d', '#ff85a2', '#ffb3c6', '#ffc2d1', '#ff99c8',
+                '#ffb347', '#ffd700', '#ff6b6b', '#f9a8d4', '#e5989b',
+                '#c77dff', '#e0aaff', '#ff7b9c', '#ffb0b0', '#fde2e4'
+            ];
+
+            function resizeCanvas() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width;
+                canvas.height = height;
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            // Particle class for sparks
+            class Particle {
+                constructor(x, y, color, speedX, speedY) {
+                    this.x = x;
+                    this.y = y;
+                    this.color = color;
+                    this.speedX = speedX;
+                    this.speedY = speedY;
+                    this.alpha = 1.0;
+                    this.decay = 0.008 + Math.random() * 0.015;
+                    this.size = 2 + Math.random() * 3;
+                }
+
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    this.speedY += 0.06; // gravity
+                    this.speedX *= 0.99;
+                    this.alpha -= this.decay;
+                    this.size *= 0.995;
+                    return this.alpha > 0.01 && this.size > 0.2;
+                }
+
+                draw(ctx) {
+                    ctx.globalAlpha = Math.max(0, this.alpha);
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.shadowColor = this.color;
+                    ctx.shadowBlur = 15;
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                }
+            }
+
+            // Firework explosion creator
+            function createFirework(x, y) {
+                const color = romanticColors[Math.floor(Math.random() * romanticColors.length)];
+                const particleCount = 50 + Math.floor(Math.random() * 40);
+                const speedBase = 2.5 + Math.random() * 2.5;
+
+                for (let i = 0; i < particleCount; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = speedBase * (0.5 + Math.random() * 0.8);
+                    const speedX = Math.cos(angle) * speed;
+                    const speedY = Math.sin(angle) * speed;
+                    // occasionally mix a second color
+                    let pColor = color;
+                    if (Math.random() < 0.4) {
+                        pColor = romanticColors[Math.floor(Math.random() * romanticColors.length)];
+                    }
+                    particles.push(new Particle(x, y, pColor, speedX, speedY));
+                }
+            }
+
+            // Launch a firework at random or specific position
+            function launchFirework() {
+                // Bias towards center/upper area for aesthetics
+                const x = width * (0.2 + Math.random() * 0.6);
+                const y = height * (0.2 + Math.random() * 0.5);
+                createFirework(x, y);
+            }
+
+            // Automatically launch fireworks at intervals
+            function autoLaunch() {
+                launchFirework();
+                // Romantic slower rhythm
+                const nextDelay = 600 + Math.random() * 1200;
+                setTimeout(autoLaunch, nextDelay);
+            }
+
+            // Animation loop
+            function animate() {
+                // Clear with a slight trail effect (dark semi-transparent)
+                ctx.globalCompositeOperation = 'source-over';
+                ctx.globalAlpha = 1.0;
+                ctx.fillStyle = 'rgba(11, 11, 26, 0.25)';
+                ctx.fillRect(0, 0, width, height);
+
+                // Update & draw particles
+                ctx.globalCompositeOperation = 'lighter';
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    if (!p.update()) {
+                        particles.splice(i, 1);
+                        continue;
+                    }
+                    p.draw(ctx);
+                }
+
+                // Random occasional extra sparkle
+                if (Math.random() < 0.03) {
+                    const sparkX = Math.random() * width;
+                    const sparkY = Math.random() * height;
+                    const col = romanticColors[Math.floor(Math.random() * romanticColors.length)];
+                    for (let s = 0; s < 4; s++) {
+                        const angle = Math.random() * Math.PI * 2;
+                        const sp = 0.8 + Math.random() * 1.5;
+                        particles.push(new Particle(sparkX, sparkY, col, Math.cos(angle) * sp, Math.sin(angle) * sp));
+                    }
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            // Initial burst to set the mood
+            setTimeout(() => {
+                // Start with a few big explosions
+                for (let i = 0; i < 3; i++) {
+                    setTimeout(() => {
+                        createFirework(width * (0.3 + Math.random() * 0.4), height * (0.3 + Math.random() * 0.3));
+                    }, i * 300);
+                }
+                // Start auto launch
+                autoLaunch();
+            }, 500);
+
+            // Also launch on click/tap for interactivity
+            window.addEventListener('click', (e) => {
+                // Don't interfere with card clicks (but card is not clickable anyway)
+                createFirework(e.clientX, e.clientY);
+            });
+
+            // Start animation
+            animate();
+        })();
+    </script>
+</body>
+</html>
